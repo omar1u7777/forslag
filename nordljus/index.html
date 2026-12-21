@@ -1,1 +1,29 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nordljus – Dagsljus för svenska vintermorgnar</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1220;color:#fff}main{max-width:720px;margin:auto;padding:32px 20px}h1{font-size:42px;line-height:1.05}.card{background:#fff;color:#111;border-radius:20px;padding:24px;margin-top:24px}label{display:block;margin:16px 0 6px;font-weight:700}select,input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc}button{background:#f59e0b;border:0;padding:14px 20px;border-radius:999px;font-weight:800;width:100%;margin-top:20px}a{color:#fbbf24}</style></head><body><main><img src="logo.webp" alt="Nordljus" style="width:72px;border-radius:50%"><p>NORDLJUS</p><h1>Mörkt klockan sju på morgonen?</h1><img src="cover.webp" alt="Dagsljuslampa på skrivbord i svenskt vintermörker" style="width:100%;border-radius:20px;margin:16px 0"><p>Dagsljuslampa 10 000 lux med timer för skrivbordet. Vi testar intresset innan lansering – ingen försäljning ännu, inga medicinska påståenden.</p><div class="card"><h2>30 sekunders test</h2><label>Vad är svårast på vintern?</label><select id="use"><option>Att vakna</option><option>Energin</option><option>Koncentrationen</option><option>Arbete hemifrån</option></select><label>Vilket pris känns rimligt?</label><select id="price"><option>599 kr</option><option>799 kr</option><option>999 kr</option></select><label>Hur intresserad är du? 1–5</label><input id="intent" type="range" min="1" max="5" value="3"><label>Kommentar</label><textarea id="comment" rows="3"></textarea><button onclick="copyAnswer()">Kopiera svar och skicka till Nordljus på Facebook</button><p id="out"></p></div><p><a href="https://www.facebook.com/nordljus.se">Nordljus på Facebook</a></p></main><script>function copyAnswer(){const t=`Nordljus-test: ${use.value}, pris ${price.value}, intresse ${intent.value}/5. ${comment.value}`;navigator.clipboard.writeText(t);out.textContent='Svaret är kopierat. Skicka det till Nordljus på Facebook.'}</script></body></html>
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nordljus – Dagsljus för svenska vintermorgnar</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#050914;color:#fff;overflow-x:hidden}
+.glow{position:fixed;inset:-20%;background:radial-gradient(circle at 70% 20%,rgba(245,158,11,.45),transparent 35%),radial-gradient(circle at 20% 80%,rgba(56,189,248,.25),transparent 40%);filter:blur(20px);animation:pulse 6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.08) rotate(2deg)}}
+main{position:relative;max-width:760px;margin:auto;padding:36px 20px;perspective:1000px}
+.logo{width:76px;border-radius:50%;box-shadow:0 20px 60px rgba(245,158,11,.45);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(3deg)}}
+h1{font-size:clamp(42px,9vw,76px);line-height:.95;margin:18px 0}
+.hero{width:100%;border-radius:28px;transform:rotateX(4deg) rotateY(-4deg);box-shadow:0 40px 100px rgba(0,0,0,.6);transition:.5s}
+.hero:hover{transform:rotateX(0) rotateY(0) scale(1.02)}
+.card{background:rgba(255,255,255,.96);color:#111;border-radius:26px;padding:26px;margin-top:28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+label{display:block;margin:16px 0 6px;font-weight:800}select,input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #ccc}
+button{background:linear-gradient(135deg,#f59e0b,#f97316);border:0;padding:16px;border-radius:999px;font-weight:900;width:100%;margin-top:20px;color:#111}
+a{color:#fbbf24}.sun{font-size:54px;animation:spin 12s linear infinite;display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="glow"></div><main>
+<img class="logo" src="logo.webp" alt="Nordljus"><p>NORDLJUS <span class="sun">☀</span></p>
+<h1>Mörkt klockan sju på morgonen?</h1>
+<img class="hero" src="cover.webp" alt="Dagsljuslampa på skrivbord i svenskt vintermörker">
+<p>Dagsljuslampa 10 000 lux med timer för skrivbordet. Vi testar intresset innan lansering – ingen försäljning ännu, inga medicinska påståenden.</p>
+<div class="card"><h2>30 sekunders test</h2>
+<label>Vad är svårast på vintern?</label><select id="use"><option>Att vakna</option><option>Energin</option><option>Koncentrationen</option><option>Arbete hemifrån</option></select>
+<label>Vilket pris känns rimligt?</label><select id="price"><option>599 kr</option><option>799 kr</option><option>999 kr</option></select>
+<label>Hur intresserad är du? 1–5</label><input id="intent" type="range" min="1" max="5" value="3">
+<label>Kommentar</label><textarea id="comment" rows="3"></textarea>
+<button onclick="copyAnswer()">Kopiera svar och skicka till Nordljus på Facebook</button><p id="out"></p></div>
+<p><a href="https://www.facebook.com/nordljus.se">Nordljus på Facebook</a></p></main>
+<script>function copyAnswer(){const t=`Nordljus-test: ${use.value}, pris ${price.value}, intresse ${intent.value}/5. ${comment.value}`;navigator.clipboard.writeText(t);out.textContent='Svaret är kopierat. Skicka det till Nordljus på Facebook.'}
+document.addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5)*8,y=(e.clientY/innerHeight-.5)*-8;document.querySelector('.hero').style.transform=`rotateX(${y}deg) rotateY(${x}deg)`})</script></body></html>
